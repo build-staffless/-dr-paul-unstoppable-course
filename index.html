@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unstoppable - Dr. Paul's Course</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-gold: #c9a84c;
+            --highlight-gold: #e8c96a;
+            --jet-black: #0a0a0a;
+            --charcoal: #1a1a1a;
+            --white: #ffffff;
+            --body-text: #f5f0e8;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--jet-black) 0%, var(--charcoal) 100%);
+            color: var(--body-text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            background: rgba(10, 10, 10, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 3px solid var(--primary-gold);
+            box-shadow: 0 4px 20px rgba(201, 168, 76, 0.2);
+        }
+
+        .logo {
+            height: 120px;
+            width: auto;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--body-text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--highlight-gold);
+        }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 4rem 5%;
+            min-height: 600px;
+            gap: 3rem;
+        }
+
+        .hero-logo {
+            display: none;
+        }
+
+        .hero-logo img {
+            height: 200px;
+            width: auto;
+            filter: drop-shadow(0 20px 40px rgba(201, 168, 76, 0.3));
+        }
+
+        .hero-content {
+            flex: 1;
+            max-width: 600px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            color: var(--white);
+        }
+
+        .hero h1 span {
+            color: var(--highlight-gold);
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            color: var(--body-text);
+            line-height: 1.8;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: linear-gradient(135deg, var(--primary-gold) 0%, var(--highlight-gold) 100%);
+            color: var(--jet-black);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            border: 2px solid var(--primary-gold);
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(201, 168, 76, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(201, 168, 76, 0.5);
+        }
+
+        .hero-image {
+            flex: 0 0 auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            max-width: 550px;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            height: auto;
+            filter: drop-shadow(0 20px 40px rgba(201, 168, 76, 0.2));
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .dr-paul-container {
+            background: linear-gradient(135deg, var(--primary-gold) 0%, var(--highlight-gold) 100%);
+            border-radius: 20px;
+            padding: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 20px 60px rgba(201, 168, 76, 0.4);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .dr-paul-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 15px;
+            display: block;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 5rem 5%;
+            background: rgba(26, 26, 26, 0.5);
+        }
+
+        .features h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--white);
+        }
+
+        .features h2 span {
+            color: var(--highlight-gold);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, rgba(201, 168, 76, 0.1) 0%, rgba(232, 201, 106, 0.05) 100%);
+            border: 2px solid var(--primary-gold);
+            padding: 2rem;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--highlight-gold);
+            box-shadow: 0 20px 40px rgba(201, 168, 76, 0.2);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--highlight-gold);
+        }
+
+        .feature-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--white);
+        }
+
+        .feature-card p {
+            color: var(--body-text);
+            font-size: 0.95rem;
+        }
+
+        /* About Section */
+        .about {
+            padding: 5rem 5%;
+            background: linear-gradient(135deg, rgba(10, 10, 10, 0.8) 0%, rgba(26, 26, 26, 0.8) 100%);
+        }
+
+        .about-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: var(--white);
+        }
+
+        .about h2 span {
+            color: var(--highlight-gold);
+        }
+
+        .about p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            color: var(--body-text);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 5rem 5%;
+            background: linear-gradient(135deg, var(--primary-gold) 0%, var(--highlight-gold) 100%);
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            color: var(--jet-black);
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-section p {
+            font-size: 1.1rem;
+            color: var(--jet-black);
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button-dark {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: var(--jet-black);
+            color: var(--highlight-gold);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            border: 2px solid var(--jet-black);
+            cursor: pointer;
+        }
+
+        .cta-button-dark:hover {
+            background: var(--charcoal);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(10, 10, 10, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--jet-black);
+            padding: 2rem 5%;
+            text-align: center;
+            border-top: 2px solid var(--primary-gold);
+            color: var(--body-text);
+        }
+
+        footer p {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero {
+                flex-direction: column;
+                padding: 2rem 5%;
+                min-height: auto;
+            }
+
+            .hero-image {
+                max-width: 350px;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .features h2,
+            .about h2,
+            .cta-section h2 {
+                font-size: 2rem;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            nav {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem 5%;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                gap: 0.5rem;
+                text-align: center;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 0.95rem;
+            }
+
+            .cta-button {
+                padding: 0.8rem 2rem;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663396377637/mZJbCcVBWRTBAPFV.png" alt="Unstoppable Logo" class="logo">
+        <ul class="nav-links">
+            <li><a href="#features">Features</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#cta">Enroll Now</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-logo">
+            <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663396377637/mZJbCcVBWRTBAPFV.png" alt="Unstoppable Logo">
+        </div>
+        <div class="hero-content">
+            <h1>Become <span>Unstoppable</span></h1>
+            <p>Master the four pillars of success: Family, Fitness, Finance, and Fun. Dr. Paul's comprehensive course guides you through faith-based principles to transform your life and achieve lasting results.</p>
+            <a href="#cta" class="cta-button">Start Your Journey</a>
+        </div>
+        <div class="hero-image">
+            <div class="dr-paul-container">
+                <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663396377637/qTrdUFyawMeVNAvd.webp" alt="Dr. Paul">
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <h2>What You'll <span>Master</span></h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">👨‍👩‍👧‍👦</div>
+                <h3>Family</h3>
+                <p>Build stronger relationships and create a legacy of love and support for your loved ones.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Fitness</h3>
+                <p>Transform your health and energy with proven strategies for sustainable physical wellness.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💰</div>
+                <h3>Finance</h3>
+                <p>Master money management and build wealth through smart financial decisions and investments.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⭐</div>
+                <h3>Fun</h3>
+                <p>Discover joy and fulfillment by balancing success with enjoyment and personal fulfillment.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="about-content">
+            <h2>Why Choose Dr. Paul's <span>Unstoppable</span> Course?</h2>
+            <p>This isn't just another course. It's a transformational journey rooted in faith, guided by proven principles, and designed for real-world application. Dr. Paul combines spiritual wisdom with practical strategies to help you achieve breakthrough results in every area of your life.</p>
+            <p>Whether you're starting from scratch or looking to level up, this course provides the roadmap, tools, and support you need to become truly unstoppable.</p>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="cta">
+        <h2>Ready to Transform Your Life?</h2>
+        <p>Join hundreds of students who have already discovered the power of the four pillars. Enroll today and take the first step toward becoming unstoppable.</p>
+        <a href="javascript:void(0);" class="cta-button-dark" onclick="handleEnroll()">Enroll Now</a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Dr. Paul's Unstoppable Course. All rights reserved.</p>
+        <p>Built with faith and purpose for your success.</p>
+    </footer>
+
+    <script>
+        function handleEnroll() {
+            // This function can be integrated with GHL funnel
+            // For now, it's a placeholder for your funnel integration
+            alert('Thank you for your interest! You will be redirected to the enrollment page.');
+            // Replace with your GHL funnel URL
+            // window.location.href = 'YOUR_GHL_FUNNEL_URL';
+        }
+    </script>
+</body>
+</html>
